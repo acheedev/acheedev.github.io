@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>John Achee | Senior PL/SQL & Data Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0d1117;
+      --bg2:       #161b22;
+      --border:    #21262d;
+      --text:      #c9d1d9;
+      --muted:     #6e7681;
+      --accent:    #f0883e;
+      --accent2:   #388bfd;
+      --heading:   #e6edf3;
+      --mono:      'IBM Plex Mono', monospace;
+      --sans:      'IBM Plex Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { color: var(--accent); }
+
+    /* ── Layout ── */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 320px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 80px 40px 80px 0;
+    }
+
+    .sidebar-top {}
+
+    .name {
+      font-family: var(--mono);
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--heading);
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      font-family: var(--mono);
+    }
+
+    .location {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-family: var(--mono);
+    }
+    .location::before { content: '📍 '; }
+
+    .tagline {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.6;
+      max-width: 260px;
+      margin-bottom: 40px;
+      border-left: 2px solid var(--border);
+      padding-left: 14px;
+    }
+
+    /* ── Nav ── */
+    nav { margin-bottom: 48px; }
+    nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 8px 0;
+      transition: color 0.2s;
+    }
+    nav a::before {
+      content: '';
+      display: block;
+      height: 1px;
+      width: 24px;
+      background: var(--muted);
+      transition: width 0.2s, background 0.2s;
+    }
+    nav a:hover, nav a.active {
+      color: var(--heading);
+    }
+    nav a:hover::before, nav a.active::before {
+      width: 48px;
+      background: var(--accent);
+    }
+
+    /* ── Social links ── */
+    .socials {
+      display: flex;
+      gap: 16px;
+    }
+    .socials a {
+      color: var(--muted);
+      font-size: 12px;
+      font-family: var(--mono);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+    .socials a:hover { color: var(--accent); }
+    .socials svg { width: 18px; height: 18px; fill: currentColor; }
+
+    /* ── Main ── */
+    main {
+      flex: 1;
+      padding: 80px 0 80px 60px;
+      max-width: 680px;
+    }
+
+    /* ── Sections ── */
+    section {
+      margin-bottom: 80px;
+      scroll-margin-top: 80px;
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── About ── */
+    #about p {
+      margin-bottom: 16px;
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+    .tag {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent2);
+    }
+
+    /* ── Experience ── */
+    .exp-item {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 0 24px;
+      margin-bottom: 48px;
+      position: relative;
+    }
+
+    .exp-years {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      padding-top: 3px;
+      text-align: right;
+      line-height: 1.4;
+    }
+
+    .exp-content {}
+
+    .exp-company {
+      font-size: 11px;
+      font-family: var(--mono);
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .exp-role {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--heading);
+      margin-bottom: 12px;
+    }
+
+    .exp-desc {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .exp-desc ul {
+      padding-left: 0;
+      list-style: none;
+    }
+    .exp-desc li {
+      padding-left: 16px;
+      position: relative;
+      margin-bottom: 6px;
+    }
+    .exp-desc li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 10px;
+      top: 4px;
+    }
+
+    .exp-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+    .exp-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      background: rgba(240,136,62,0.08);
+      border: 1px solid rgba(240,136,62,0.2);
+      border-radius: 3px;
+      padding: 2px 8px;
+    }
+
+    /* ── Projects ── */
+    .project-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 24px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative;
+    }
+    .project-card:hover {
+      border-color: var(--accent2);
+      transform: translateY(-2px);
+    }
+    .project-card.featured {
+      border-color: rgba(240,136,62,0.4);
+    }
+    .project-card.featured::before {
+      content: 'FEATURED';
+      position: absolute;
+      top: -1px;
+      right: 16px;
+      background: var(--accent);
+      color: var(--bg);
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      padding: 2px 8px;
+      border-radius: 0 0 4px 4px;
+    }
+
+    .project-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--heading);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .project-name a {
+      color: var(--heading);
+    }
+    .project-name a:hover { color: var(--accent); }
+
+    .project-desc {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 16px;
+    }
+    .project-links a {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent2);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .project-links a:hover { color: var(--accent); }
+
+    /* ── Certs ── */
+    .cert-list {
+      list-style: none;
+    }
+    .cert-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--text);
+    }
+    .cert-list li:last-child { border-bottom: none; }
+    .cert-badge {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--accent);
+      background: rgba(240,136,62,0.08);
+      border: 1px solid rgba(240,136,62,0.25);
+      border-radius: 3px;
+      padding: 2px 7px;
+      white-space: nowrap;
+    }
+
+    /* ── Contact ── */
+    #contact p {
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 24px;
+      max-width: 480px;
+    }
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--accent2);
+      color: var(--accent2);
+      padding: 10px 20px;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 13px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .contact-btn:hover {
+      background: var(--accent2);
+      color: var(--bg);
+    }
+    .contact-btn.primary {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .contact-btn.primary:hover {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    /* ── Footer ── */
+    footer {
+      padding: 24px 0 0;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Highlight ── */
+    .hl { color: var(--heading); font-weight: 500; }
+    .hl-accent { color: var(--accent); }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .layout { flex-direction: column; padding: 0 20px; }
+      .sidebar {
+        position: static;
+        height: auto;
+        width: 100%;
+        padding: 48px 0 0;
+      }
+      nav { display: none; }
+      main { padding: 48px 0; }
+      .exp-item { grid-template-columns: 1fr; }
+      .exp-years { text-align: left; margin-bottom: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ═══════════════════════ SIDEBAR ═══════════════════════ -->
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="name">John Achee</div>
+      <div class="title">Senior PL/SQL &amp; Data Engineer</div>
+      <div class="location">Denver, NC</div>
+
+      <p class="tagline">
+        15 years building production database systems, data pipelines, and enterprise automation. Strong in Oracle SQL/PL/SQL and Python.
+      </p>
+
+      <nav>
+        <a href="#about" class="active">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+
+    <div>
+      <div class="socials">
+        <a href="https://linkedin.com/in/johnachee" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/acheedev" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════ MAIN ═══════════════════════ -->
+  <main>
+
+    <!-- ── About ── -->
+    <section id="about">
+      <div class="section-label">About</div>
+      <p>
+        I'm a <span class="hl">Senior PL/SQL and Data Engineer</span> with 15 years building production database systems, data pipelines, and enterprise automation in large-scale environments. My work sits at the intersection of database engineering, operational automation, and backend development — writing the code that keeps things running, not just designing it.
+      </p>
+      <p>
+        Most recently at <span class="hl">Charter Communications</span>, I architected and maintained a CMDB and analytics warehouse — schema design, metadata ingestion pipelines, automated inventory integration — and built data pipelines and automation workflows for database provisioning and lifecycle management across Oracle, SQL Server, and MongoDB. Before that, at <span class="hl">CA Technologies</span>, I co-architected Cloud Console, a Python-backed platform that automated complex multi-step provisioning workflows and cut hours of manual work per cycle.
+      </p>
+      <p>
+        Right now I'm deepening my Python skills and building actively. My current project is an <span class="hl-accent">AI-assisted SQL querying system</span> — a natural language → SQL generation → validation → execution → explanation pipeline, with a semantic metadata layer and safety guardrails for AI-generated SQL.
+      </p>
+      <p>
+        I'm looking for <span class="hl">Oracle PL/SQL Developer</span> or <span class="hl">Senior Data Engineer</span> roles where I can stay close to the code.
+      </p>
+
+      <div class="tag-list">
+        <span class="tag">Oracle PL/SQL</span>
+        <span class="tag">SQL / Performance Tuning</span>
+        <span class="tag">Python</span>
+        <span class="tag">Data Modeling</span>
+        <span class="tag">ETL / Pipelines</span>
+        <span class="tag">Ansible</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">Oracle APEX</span>
+        <span class="tag">ORDS</span>
+        <span class="tag">Bash / Perl</span>
+        <span class="tag">Jenkins</span>
+        <span class="tag">AWS</span>
+      </div>
+    </section>
+
+    <!-- ── Experience ── -->
+    <section id="experience">
+      <div class="section-label">Experience</div>
+
+      <div class="exp-item">
+        <div class="exp-years">2019 — 2024</div>
+        <div class="exp-content">
+          <div class="exp-company">Charter Communications · Charlotte, NC</div>
+          <div class="exp-role">Principal Database Automation Engineer</div>
+          <div class="exp-desc">
+            <ul>
+              <li>Architected and maintained a CMDB and analytics warehouse — schema design, metadata ingestion pipelines, and automated integration across enterprise systems.</li>
+              <li>Designed data pipelines and automation workflows for database provisioning, upgrades, and lifecycle management across Oracle, SQL Server, and MongoDB.</li>
+              <li>Built internal platforms integrating REST APIs and Ansible Tower to orchestrate complex operational workflows.</li>
+              <li>Developed reporting and analytics solutions backed by structured data models.</li>
+              <li>Owned Oracle platform components (APEX, ORDS), including installation, upgrades, and operational hardening.</li>
+            </ul>
+          </div>
+          <div class="exp-tags">
+            <span class="exp-tag">PL/SQL</span>
+            <span class="exp-tag">Python</span>
+            <span class="exp-tag">Data Modeling</span>
+            <span class="exp-tag">Ansible</span>
+            <span class="exp-tag">ORDS</span>
+            <span class="exp-tag">Oracle APEX</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-years">2017 — 2018</div>
+        <div class="exp-content">
+          <div class="exp-company">DXC Technology · Remote</div>
+          <div class="exp-role">DevOps Engineering Team Lead</div>
+          <div class="exp-desc">
+            <ul>
+              <li>Led DevOps engineering for Chef / Jenkins / Git across 18 data centers.</li>
+              <li>Directed org-wide SVN → Git migration with history preserved, integrated into CI/CD pipelines.</li>
+              <li>Built reusable Chef cookbooks and onboarding automation, reducing configuration drift across environments.</li>
+            </ul>
+          </div>
+          <div class="exp-tags">
+            <span class="exp-tag">Chef</span>
+            <span class="exp-tag">Jenkins</span>
+            <span class="exp-tag">Git</span>
+            <span class="exp-tag">CI/CD</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-years">2010 — 2017</div>
+        <div class="exp-content">
+          <div class="exp-company">CA Technologies · Santa Clara, CA</div>
+          <div class="exp-role">Principal Software Engineer</div>
+          <div class="exp-desc">
+            <ul>
+              <li>Co-architected a Python-backed automation platform for orchestrating multi-step provisioning workflows, cutting hours of manual work per cycle.</li>
+              <li>Developed ETL pipelines (Perl, PL/SQL) feeding data marts and operational reporting systems.</li>
+              <li>Built frameworks for coordinated operations across large-scale infrastructure.</li>
+              <li>Led and coordinated U.S. and India-based engineering teams across automation, monitoring, and operational initiatives.</li>
+            </ul>
+          </div>
+          <div class="exp-tags">
+            <span class="exp-tag">PL/SQL</span>
+            <span class="exp-tag">Python</span>
+            <span class="exp-tag">Perl</span>
+            <span class="exp-tag">ETL</span>
+            <span class="exp-tag">Oracle APEX</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-years">Earlier</div>
+        <div class="exp-content">
+          <div class="exp-company">Various</div>
+          <div class="exp-role">Senior Technical Consultant &amp; Software Engineer</div>
+          <div class="exp-desc">
+            Senior consulting and engineering roles focused on ETL, analytics, and enterprise reporting systems across multiple industries.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Projects ── -->
+    <section id="projects">
+      <div class="section-label">Projects</div>
+
+      <div class="project-card featured">
+        <div class="project-name">
+          <a href="https://github.com/acheedev" target="_blank" rel="noopener">AI SQL Assistant</a>
+        </div>
+        <div class="project-desc">
+          A natural language → SQL generation pipeline backed by Oracle. The system takes plain-English questions, generates SQL, validates it, executes it, and returns an explanation — with a semantic metadata layer for controlled schema selection and safety guardrails for AI-generated queries.
+        </div>
+        <div class="exp-tags" style="margin-bottom: 14px;">
+          <span class="exp-tag">Python</span>
+          <span class="exp-tag">Oracle</span>
+          <span class="exp-tag">LLM</span>
+          <span class="exp-tag">NL-to-SQL</span>
+          <span class="exp-tag">Prompt Engineering</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/acheedev" target="_blank" rel="noopener">
+            ↗ View on GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-name">
+          <a href="https://github.com/acheedev/ora-dev-toolkit" target="_blank" rel="noopener">ora-dev-toolkit</a>
+        </div>
+        <div class="project-desc">
+          A modular Oracle PL/SQL utility library under a consistent <code style="font-family:var(--mono);font-size:12px;color:var(--accent)">otk$</code> namespace. Covers the sharp edges every Oracle project eventually needs: validated dynamic SQL, idempotent DDL helpers, CLOB utilities, JSON helpers, a UTL_HTTP REST client, an Ansible Tower/AWX job lifecycle client, and autonomous-transaction logging. Designed so application PL/SQL stays focused on business logic.
+        </div>
+        <div class="exp-tags" style="margin-bottom: 14px;">
+          <span class="exp-tag">PL/SQL</span>
+          <span class="exp-tag">Oracle 19c–23ai</span>
+          <span class="exp-tag">Dynamic SQL</span>
+          <span class="exp-tag">REST / UTL_HTTP</span>
+          <span class="exp-tag">Ansible AWX</span>
+          <span class="exp-tag">Python</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/acheedev/ora-dev-toolkit" target="_blank" rel="noopener">↗ View on GitHub</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-name">
+          <a href="https://github.com/acheedev/oracle-ddl-builder" target="_blank" rel="noopener">oracle-ddl-builder</a>
+        </div>
+        <div class="project-desc">
+          A Python CLI that generates a full Oracle DDL file set from compact shorthand table definition files. One definition produces drop, create table, audit trigger, view, package spec, and package body — all consistently named and ready to run. Supports datatype aliases, field modifiers, foreign keys, audit columns, and per-definition config overrides.
+        </div>
+        <div class="exp-tags" style="margin-bottom: 14px;">
+          <span class="exp-tag">Python</span>
+          <span class="exp-tag">Oracle DDL</span>
+          <span class="exp-tag">Code Generation</span>
+          <span class="exp-tag">PL/SQL</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/acheedev/oracle-ddl-builder" target="_blank" rel="noopener">↗ View on GitHub</a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ── Certifications ── -->
+    <section id="certifications">
+      <div class="section-label">Certifications</div>
+      <ul class="cert-list">
+        <li>
+          <span class="cert-badge">Oracle</span>
+          Oracle Certified PL/SQL Developer – Associate
+        </li>
+        <li>
+          <span class="cert-badge">Oracle</span>
+          Oracle Certified SQL Expert
+        </li>
+        <li>
+          <span class="cert-badge">AWS</span>
+          AWS Certified Solutions Architect – Associate
+        </li>
+        <li>
+          <span class="cert-badge">SAFe</span>
+          SAFe 4 Certified Agilist
+        </li>
+      </ul>
+    </section>
+
+    <!-- ── Contact ── -->
+    <section id="contact">
+      <div class="section-label">Contact</div>
+      <p>
+        I'm actively looking for Oracle PL/SQL Developer and Senior Data Engineer roles. If you have a role or want to talk through what I've built, reach out.
+      </p>
+      <div class="contact-links">
+        <a class="contact-btn primary" href="mailto:jrachee@gmail.com">
+          jrachee@gmail.com
+        </a>
+        <a class="contact-btn" href="https://linkedin.com/in/johnachee" target="_blank" rel="noopener">
+          LinkedIn
+        </a>
+        <a class="contact-btn" href="https://github.com/acheedev" target="_blank" rel="noopener">
+          GitHub
+        </a>
+        <!-- swap the href below with your actual resume PDF filename -->
+        <a class="contact-btn" href="resume.pdf" download>
+          Download Résumé
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <p>(408) 702-0143 &nbsp;·&nbsp; jrachee@gmail.com &nbsp;·&nbsp; Charlotte, NC</p>
+    </footer>
+
+  </main>
+</div>
+
+<!-- ── Active nav on scroll ── -->
+<script>
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a');
+
+  function updateNav() {
+    // If scrolled to bottom of page, activate last section
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 10;
+    if (atBottom) {
+      const lastId = sections[sections.length - 1].id;
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + lastId));
+      return;
+    }
+
+    // Otherwise, last section whose top is above halfway down the viewport
+    const threshold = window.innerHeight * 0.5;
+    let current = sections[0].id;
+    sections.forEach(section => {
+      if (section.getBoundingClientRect().top <= threshold) {
+        current = section.id;
+      }
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }
+
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+</script>
+
+</body>
+</html>
